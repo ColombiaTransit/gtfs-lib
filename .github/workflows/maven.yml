@@ -35,6 +35,8 @@ jobs:
       with:
         node-version: 26.x
     - name: Install maven-semantic-release
+      # Releases are only published from the upstream repository, not from forks.
+      if: github.repository == 'ibi-group/gtfs-lib'
       # FIXME: Enable cache for node packages (add package.json?)
       run: |
         node --version
@@ -69,6 +71,8 @@ jobs:
       with:
         node-version: 26.x
     - name: Run maven-semantic-release
+      # Releases are only published from the upstream repository, not from forks.
+      if: github.repository == 'ibi-group/gtfs-lib'
       env:
         GH_TOKEN: ${{ secrets.GH_TOKEN }}
       run: |
